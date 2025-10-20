@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ দীপাবলীর শুভেচ্ছা - উৎসবের আনন্দ ভাগ করুন ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Shantell+Sans:wght@700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@400;700&display=swap');
+
+        :root {
+            --primary-bg-color: #1a0333;
+            --secondary-bg-color: #3a065e;
+            --card-bg-color: rgba(255, 255, 255, 0.15);
+            --card-border-color: #ffaa00;
+            --text-color-light: #fff;
+            --text-color-dark: #333;
+            --accent-color-gold: #ffdd00;
+            --accent-color-orange: #ff9900;
+            --button-color: #ff4081;
+            --button-hover-color: #f50057;
+            --greeting-color: #76ff03;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Baloo Chettan 2', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1a0333 0%, #3a065e 50%, #1a0333 100%);
+            color: var(--text-color-light);
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .firework {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px 2px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+        }
+
+        .container {
+            text-align: center;
+            background-color: var(--card-bg-color);
+            backdrop-filter: blur(12px);
+            padding: 25px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            margin: 25px auto;
+            max-width: 90%;
+            width: 450px;
+            position: relative;
+            z-index: 10;
+            border: 3px solid var(--card-border-color);
+            animation: fadeInScale 1.8s ease-out;
+            color: var(--text-color-light);
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.7); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .main-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 20px;
+            object-fit: cover;
+            margin-bottom: 30px;
+            border: 8px solid var(--accent-color-gold);
+            box-shadow: 0 0 30px rgba(255, 215, 0, 1.2);
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .main-image:hover {
+            transform: scale(1.15) rotate(7deg);
+        }
+
+        h1 {
+            font-family: 'Shantell Sans', cursive;
+            color: var(--accent-color-gold);
+            margin-bottom: 25px;
+            font-size: 2.8em;
+            background: linear-gradient(45deg, #ffeb3b, #ff9800, #ff4500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        p {
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            color: var(--text-color-light);
+            line-height: 1.5;
+        }
+
+        input[type="text"] {
+            padding: 16px;
+            margin-bottom: 25px;
+            border: 3px solid var(--accent-color-orange);
+            border-radius: 12px;
+            width: calc(100% - 38px);
+            max-width: 380px;
+            font-size: 1.3em;
+            color: var(--text-color-dark);
+            background-color: rgba(255, 255, 255, 0.95);
+            font-family: 'Baloo Chettan 2', sans-serif;
+        }
+
+        button {
+            background-color: var(--button-color);
+            color: white;
+            padding: 16px 35px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.4em;
+            font-family: 'Baloo Chettan 2', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+            margin: 5px;
+        }
+
+        button:hover {
+            background-color: var(--button-hover-color);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .share-section {
+            margin-top: 40px;
+            border-top: 3px dashed var(--accent-color-orange);
+            padding-top: 35px;
+        }
+
+        #personalized-greeting {
+            font-weight: bold;
+            color: var(--greeting-color);
+            margin-bottom: 25px;
+            min-height: 20px;
+            font-size: 1.5em;
+            line-height: 1.6;
+            text-shadow: 0 0 5px rgba(118, 255, 3, 0.5);
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+        }
+
+        #shareLink {
+            width: 100%;
+            padding: 10px;
+            margin-top: 15px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.9);
+            color: var(--text-color-dark);
+            font-size: 1em;
+            border: 2px solid var(--accent-color-orange);
+            font-family: 'Baloo Chettan 2', sans-serif;
+        }
+
+        .diya {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ff9900 0%, #ff5500 70%);
+            border-radius: 50% 50% 40% 40%;
+            box-shadow: 0 0 20px 5px rgba(255, 153, 0, 0.8);
+            z-index: 5;
+        }
+
+        .flame {
+            position: absolute;
+            width: 15px;
+            height: 25px;
+            background: radial-gradient(ellipse at center, #ffff00 0%, #ff9900 50%, transparent 70%);
+            border-radius: 50% 50% 20% 20%;
+            top: -20px;
+            left: 12.5px;
+            animation: flicker 0.8s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: scaleY(1) scaleX(1); opacity: 0.9; }
+            50% { transform: scaleY(1.1) scaleX(0.9); opacity: 1; }
+            100% { transform: scaleY(0.9) scaleX(1.1); opacity: 0.8; }
+        }
+
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9em;
+            z-index: 10;
+            position: relative;
+        }
+
+        .banner-ad {
+            margin: 20px auto;
+            text-align: center;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* মোবাইল রেসপন্সিভ স্টাইল */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            p {
+                font-size: 1.2em;
+            }
+            
+            .container {
+                padding: 20px;
+                width: 85%;
+            }
+            
+            .main-image {
+                width: 180px;
+                height: 180px;
+            }
+            
+            button {
+                padding: 14px 25px;
+                font-size: 1.2em;
+            }
+            
+            input[type="text"] {
+                font-size: 1.1em;
+                padding: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            p {
+                font-size: 1em;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .main-image {
+                width: 150px;
+                height: 150px;
+            }
+            
+            button {
+                padding: 12px 20px;
+                font-size: 1.1em;
+                width: 100%;
+            }
+            
+            #personalized-greeting {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="https://i.supaimg.com/9a9352c6-e158-4c60-910f-b2eb40486cc4.gif" alt="দীপাবলী উৎসব" class="main-image" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjIwIiBoZWlnaHQ9IjIyMCIgdmlld0JveD0iMCAwIDIyMCAyMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMjAiIGhlaWdodD0iMjIwIiByeD0iMjAiIGZpbGw9IiNGRjlCMDAiLz4KPHBhdGggZD0iTTExMCA1MEMxMzcuNjE0IDUwIDE2MCA3Mi4zODU4IDE2MCAxMDBDMTYwIDEyNy42MTQgMTM3LjYxNCAxNTAgMTEwIDE1MEM4Mi4zODU4IDE1MCA2MCAxMjcuNjE0IDYwIDEwMEM2MCA3Mi4zODU4IDgyLjM4NTggNTAgMTEwIDUwWiIgZmlsbD0iI0ZGRUYwMCIvPgo8cGF0aCBkPSJNMTEwIDY1QzEyNi41NjkgNjUgMTQwIDc4LjQzMTQgMTQwIDk1QzE0MCAxMTEuNTY5IDEyNi41NjkgMTI1IDExMCAxMjVDOTMuNDMxNCAxMjUgODAgMTExLjU2OSA4MCA5NUM4MCA3OC40MzE0IDkzLjQzMTQgNjUgMTEwIDY1WiIgZmlsbD0iI0ZGRjAwMCIvPgo8L3N2Zz4K'">
+        <h1>🪔 দীপাবলীর শুভেচ্ছা 🪔</h1>
+        <p>আপনার নাম লিখুন এবং একটি ব্যক্তিগত দীপাবলীর শুভেচ্ছা বার্তা তৈরি করুন:</p>
+        <input type="text" id="userName" placeholder="এখানে আপনার নাম লিখুন...">
+        <button onclick="generateGreeting()">✨ বার্তা তৈরি করুন ✨</button>
+        <div class="share-section">
+            <p id="personalized-greeting"></p>
+            <button onclick="copyLink()">🔗 লিঙ্ক কপি করুন</button>
+            <input type="text" id="shareLink" readonly>
+        </div>
+    </div>
+
+    <div class="banner-ad">
+        <script type="text/javascript">
+            atOptions = {
+                'key' : 'b11e258f85ab760777b8ac809cfa9f43',
+                'format' : 'iframe',
+                'height' : 50,
+                'width' : 320,
+                'params' : {}
+            };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/b11e258f85ab760777b8ac809cfa9f43/invoke.js"></script>
+    </div>
+
+    <div class="footer">
+        <p>শুভ দীপাবলী! 🪔 আলোকিত হোক আপনার জীবন</p>
+    </div>
+
+    <script>
+        // ফায়ারওয়ার্ক তৈরি করার ফাংশন
+        function createFireworks() {
+            const colors = ['#ff0000', '#ffff00', '#00ff00', '#00ffff', '#ff00ff', '#ff9900'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const firework = document.createElement('div');
+                    firework.className = 'firework';
+                    
+                    // র্যান্ডম অবস্থান
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    
+                    // র্যান্ডম রঙ
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    firework.style.left = `${x}px`;
+                    firework.style.top = `${y}px`;
+                    firework.style.backgroundColor = color;
+                    firework.style.boxShadow = `0 0 10px 2px ${color}`;
+                    
+                    document.body.appendChild(firework);
+                    
+                    // অ্যানিমেশন
+                    firework.animate([
+                        { transform: 'scale(0)', opacity: 1 },
+                        { transform: 'scale(1)', opacity: 0.8 },
+                        { transform: 'scale(2)', opacity: 0 }
+                    ], {
+                        duration: 1000 + Math.random() * 1000,
+                        easing: 'ease-out'
+                    });
+                    
+                    // DOM থেকে মুছে ফেলা
+                    setTimeout(() => {
+                        if (firework.parentNode) {
+                            firework.parentNode.removeChild(firework);
+                        }
+                    }, 2000);
+                }, i * 200);
+            }
+        }
+        
+        // দিয়া তৈরি করার ফাংশন
+        function createDiyas() {
+            const diyaCount = 8;
+            
+            for (let i = 0; i < diyaCount; i++) {
+                const diya = document.createElement('div');
+                diya.className = 'diya';
+                
+                // র্যান্ডম অবস্থান
+                const x = Math.random() * (window.innerWidth - 60);
+                const y = Math.random() * (window.innerHeight - 60);
+                
+                diya.style.left = `${x}px`;
+                diya.style.top = `${y}px`;
+                
+                // শিখা তৈরি
+                const flame = document.createElement('div');
+                flame.className = 'flame';
+                diya.appendChild(flame);
+                
+                document.body.appendChild(diya);
+            }
+        }
+
+        function generateGreeting() {
+            const userNameInput = document.getElementById('userName');
+            const personalizedGreeting = document.getElementById('personalized-greeting');
+            const shareLinkInput = document.getElementById('shareLink');
+
+            let name = userNameInput.value.trim();
+            if (name === "") {
+                name = "প্রিয়জন";
+            }
+
+            personalizedGreeting.innerText = `${name} এর পক্ষ থেকে আপনাকে জানাই দীপাবলীর অগণিত শুভেচ্ছা! 🪔✨ আলোকিত হোক আপনার জীবন, দূর হোক সকল অন্ধকার। সুখ, সমৃদ্ধি ও শান্তি বর্ষিত হোক আপনার পরিবারে। শুভ দীপাবলী! 🪔✨`;
+
+            const currentUrl = window.location.origin + window.location.pathname;
+            const encodedName = encodeURIComponent(name);
+            shareLinkInput.value = `${currentUrl}?name=${encodedName}`;
+            
+            // বার্তা তৈরি হলে ফায়ারওয়ার্ক দেখানো
+            createFireworks();
+        }
+
+        function copyLink() {
+            const shareLinkInput = document.getElementById('shareLink');
+            shareLinkInput.select();
+            shareLinkInput.setSelectionRange(0, 99999);
+            
+            try {
+                const successful = document.execCommand('copy');
+                if(successful) {
+                    alert("লিঙ্ক কপি করা হয়েছে!");
+                } else {
+                    navigator.clipboard.writeText(shareLinkInput.value)
+                        .then(() => alert("লিঙ্ক কপি করা হয়েছে!"))
+                        .catch(err => alert("লিঙ্ক কপি করতে সমস্যা হয়েছে।"));
+                }
+            } catch (err) {
+                navigator.clipboard.writeText(shareLinkInput.value)
+                    .then(() => alert("লিঙ্ক কপি করা হয়েছে!"))
+                    .catch(err => alert("লিঙ্ক কপি করতে সমস্যা হয়েছে।"));
+            }
+        }
+
+        window.onload = function() {
+            // পেজ লোড হলে ফায়ারওয়ার্ক এবং দিয়া তৈরি করা
+            createFireworks();
+            createDiyas();
+            
+            // প্রতি 3 সেকেন্ডে ফায়ারওয়ার্ক তৈরি করা
+            setInterval(createFireworks, 3000);
+            
+            const params = new URLSearchParams(window.location.search);
+            const nameParam = params.get('name');
+            if (nameParam) {
+                const decodedName = decodeURIComponent(nameParam);
+                document.getElementById('userName').value = decodedName;
+                generateGreeting();
+            }
+        };
+    </script>
+</body>
+</html>
